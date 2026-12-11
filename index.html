@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>قاموسي الخاص</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 760px;
+      margin: 40px auto;
+      padding: 0 18px;
+      background: #f5f7fb;
+      color: #202536;
+    }
+    h1 { color: #2856a3; }
+    input {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 13px;
+      margin: 12px 0 20px;
+      border: 1px solid #bbc4d3;
+      border-radius: 8px;
+      font-size: 17px;
+    }
+    .word {
+      background: white;
+      padding: 16px;
+      margin: 12px 0;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px #0000000d;
+    }
+    .word h2 { margin: 0 0 8px; }
+    .example { color: #5c6472; }
+  </style>
+</head>
+<body>
+  <h1>قاموسي الخاص</h1>
+  <p>اكتب كلمة أو جزءًا منها للبحث:</p>
+  <input id="search" type="search" placeholder="ابحث عن كلمة...">
+  <div id="results"></div>
+
+  <script>
+    const words = [
+      {
+        word: "مُثابرة",
+        meaning: "الاستمرار في العمل رغم الصعوبات.",
+        example: "ساعدته المثابرة على تعلّم اللغة."
+      },
+      {
+        word: "فضول",
+        meaning: "رغبة في معرفة الأشياء واكتشافها.",
+        example: "قادها فضولها إلى قراءة الكتاب."
+      },
+      {
+        word: "قاموس",
+        meaning: "كتاب أو موقع يشرح الكلمات ومعانيها.",
+        example: "بحثت عن معنى الكلمة في القاموس."
+      }
+    ];
+
+    const search = document.getElementById("search");
+    const results = document.getElementById("results");
+
+    function showWords() {
+      const query = search.value.trim().toLowerCase();
+      const filtered = words.filter(item =>
+        item.word.toLowerCase().includes(query) ||
+        item.meaning.toLowerCase().includes(query)
+      );
+
+      if (filtered.length === 0) {
+        results.innerHTML = "<p>لم أجد هذه الكلمة.</p>";
+        return;
+      }
+
+      results.innerHTML = filtered.map(item => `
+        <article class="word">
+          <h2>${item.word}</h2>
+          <p>${item.meaning}</p>
+          <p class="example">مثال: ${item.example}</p>
+        </article>
+      `).join("");
+    }
+
+    search.addEventListener("input", showWords);
+    showWords();
+  </script>
+</body>
+</html>
